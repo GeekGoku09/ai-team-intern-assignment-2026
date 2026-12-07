@@ -1,0 +1,18 @@
+{
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "transformers": "5.16.1",
+  "tokenizers": "0.23.2",
+  "tiktoken": "0.14.0",
+  "regex": "2026.9.3",
+  "corpus_sha256": "4465b7776685ffe6e386ad515a0dac95135653a69ef00333e1268f2899ed5cfd",
+  "special_tokens_added": false,
+  "model_ids": {
+    "gpt2": "openai-community/gpt2",
+    "indicbertv2": "ai4bharat/IndicBERTv2-MLM-only"
+  },
+  "model_revisions": {
+    "gpt2": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "indicbertv2": "8598f13fe52443bc3fc054fcd665944560145b5c"
+  }
+}

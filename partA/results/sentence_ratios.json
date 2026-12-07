@@ -1,0 +1,32 @@
+[
+  {
+    "tokenizer": "gpt2",
+    "language": "hin_Deva",
+    "mean_tokens_per_parallel_sentence_ratio_to_english": 7.421387368732436
+  },
+  {
+    "tokenizer": "gpt2",
+    "language": "kan_Knda",
+    "mean_tokens_per_parallel_sentence_ratio_to_english": 13.587671942020412
+  },
+  {
+    "tokenizer": "gpt2",
+    "language": "tam_Taml",
+    "mean_tokens_per_parallel_sentence_ratio_to_english": 15.536570034018638
+  },
+  {
+    "tokenizer": "indicbertv2",
+    "language": "hin_Deva",
+    "mean_tokens_per_parallel_sentence_ratio_to_english": 1.169251791121944
+  },
+  {
+    "tokenizer": "indicbertv2",
+    "language": "kan_Knda",
+    "mean_tokens_per_parallel_sentence_ratio_to_english": 1.097385331265234
+  },
+  {
+    "tokenizer": "indicbertv2",
+    "language": "tam_Taml",
+    "mean_tokens_per_parallel_sentence_ratio_to_english": 1.0502622054804638
+  }
+]
