@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Team Intern Assignment 2026: tokenizer fertility, multilingual evaluation, and deployment capacity analysis.">
+  <title>AI Team Intern Assignment 2026</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#58647a; --paper:#f6f8fc; --line:#dce3ee; --blue:#174ea6; --teal:#087e8b; --card:#fff; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    header { padding:64px 24px 52px; color:white; background:linear-gradient(125deg,#102d5a,#174ea6 56%,#087e8b); }
+    .wrap { width:min(1080px,100% - 40px); margin:auto; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.76rem; font-weight:700; opacity:.8; }
+    h1 { max-width:820px; margin:.35em 0; font-size:clamp(2rem,5vw,3.5rem); line-height:1.08; }
+    header p { max-width:720px; font-size:1.12rem; opacity:.93; }
+    main { padding:34px 0 64px; }
+    h2 { margin:0 0 16px; font-size:1.55rem; }
+    section { margin:24px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .card { padding:21px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 18px #12254b0a; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0 0 14px; color:var(--muted); }
+    a { color:var(--blue); font-weight:650; text-decoration-thickness:1px; text-underline-offset:3px; }
+    a:hover { color:var(--teal); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; margin:22px 0; }
+    .stat { padding:16px; border-left:3px solid var(--teal); background:white; border-radius:8px; }
+    .stat strong { display:block; font-size:1.3rem; }
+    .stat span { color:var(--muted); font-size:.9rem; }
+    table { width:100%; border-collapse:collapse; background:white; border:1px solid var(--line); }
+    th,td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:#edf2fa; }
+    .table-wrap { overflow-x:auto; border-radius:10px; }
+    .note { padding:16px 18px; border-radius:10px; background:#e9f3f5; color:#183b48; }
+    footer { padding:25px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media(max-width:600px) { header { padding:45px 20px 38px; } .wrap { width:min(100% - 28px,1080px); } th,td { padding:9px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Completed submission · 2026</div>
+    <h1>AI Team Intern Assignment</h1>
+    <p>A reproducible review of multilingual tokenizer fertility, inference capacity, and rollout decisions across English, Hindi, Kannada, and Tamil.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>At a glance</h2>
+    <div class="stats">
+      <div class="stat"><strong>4 languages</strong><span>English, Hindi, Kannada, Tamil</span></div>
+      <div class="stat"><strong>1,012 each</strong><span>Aligned FLORES-200 devtest sentences</span></div>
+      <div class="stat"><strong>2 tokenizers</strong><span>GPT-2 and IndicBERTv2 revisions pinned</span></div>
+      <div class="stat"><strong>3 parts</strong><span>Measurement, capacity, and rollout memo</span></div>
+    </div>
+    <p class="note"><strong>Key caveat:</strong> GPT-2 and IndicBERTv2 are comparative proxies. Neither is confirmed as the serving tokenizer for FLM-4B-Instruct, so the rollout memo requires measurement with the exact production tokenizer before language-based routing.</p>
+  </section>
+  <section>
+    <h2>Tokenizer comparison</h2>
+    <p>Mean subword tokens per aligned sentence; lower values indicate fewer model tokens for the same source sentence. GPT-2 shows much higher counts for the three Indic languages. These proxy ratios should not be interpreted as the production model's token cost.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Language</th><th>GPT-2</th><th>IndicBERTv2</th><th>GPT-2 / English</th></tr></thead>
+        <tbody>
+          <tr><td>English</td><td>26.72</td><td>26.76</td><td>1.00×</td></tr>
+          <tr><td>Hindi</td><td>198.32</td><td>31.29</td><td>7.42×</td></tr>
+          <tr><td>Kannada</td><td>363.11</td><td>29.36</td><td>13.59×</td></tr>
+          <tr><td>Tamil</td><td>415.19</td><td>28.10</td><td>15.54×</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>Submission materials</h2>
+    <div class="grid">
+      <article class="card"><h3>Overview and status</h3><p>Scope, deliverables, and the remaining production-tokenizer caveat.</p><a href="COMPLETION_STATUS.md">Completion status</a> · <a href="README.md">README</a></article>
+      <article class="card"><h3>Part A · Tokenizer analysis</h3><p>Corpus preparation, scripts, pinned model revisions, results, audit, and recommendation.</p><a href="partA/README.md">Part A guide</a> · <a href="partA/memo.md">Memo</a> · <a href="partA/corrected_analysis.md">Analysis</a></article>
+      <article class="card"><h3>Part B · Capacity</h3><p>KV cache and batch capacity calculations with assumptions.</p><a href="partB/answers.md">Answers</a></article>
+      <article class="card"><h3>Part C · Rollout</h3><p>Gated decision memo, evaluation plan, and operational thresholds.</p><a href="partC/memo.md">Decision memo</a></article>
+      <article class="card"><h3>Notebook and AI usage</h3><p>Chronology, reproducibility notes, and tool-use disclosure.</p><a href="NOTEBOOK.md">Notebook</a> · <a href="AI_USAGE.md">AI usage</a></article>
+      <article class="card"><h3>Data and provenance</h3><p>Aligned corpus, source files, checksums, and licensing attribution.</p><a href="partA/DATA_ATTRIBUTION.md">Data attribution</a> · <a href="partA/corpus/flores_devtest.csv">Prepared corpus CSV</a> · <a href="partA/results/summary.csv">Results CSV</a></article>
+    </div>
+  </section>
+  <footer>
+    <div>Dataset: FLORES-200 devtest, used and attributed under CC BY-SA 4.0. See <a href="partA/DATA_ATTRIBUTION.md">data attribution</a> for the official source, citation, license, and included language files.</div>
+  </footer>
+</main>
+</body>
+</html>
