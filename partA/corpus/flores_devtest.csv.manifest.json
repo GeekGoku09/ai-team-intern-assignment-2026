@@ -1,0 +1,19 @@
+{
+  "dataset": "FLORES-200",
+  "split": "devtest",
+  "languages": [
+    "eng_Latn",
+    "hin_Deva",
+    "kan_Knda",
+    "tam_Taml"
+  ],
+  "sentence_count": 1012,
+  "preprocessing": "NFC normalization; remove line endings; preserve case, punctuation, internal spacing",
+  "source_sha256": {
+    "eng_Latn": "612e9fbe87997617c0fa8fa8929654a4f49b728d96738112c2b86ef6a1d78d88",
+    "hin_Deva": "5f5fd39acadca29fb044a0398e81869e48f37de979df086f2fad4a7d1fd2d015",
+    "kan_Knda": "58e8ed5ef79cfd9994e7d4010d22b5ce72c3559f0c8e988fbde11fa58a720cd8",
+    "tam_Taml": "a18b26bf278e458f085c70173d6789d6108cb2e3346c81a1bd0f8aceb4ea30e4"
+  },
+  "prepared_csv_sha256": "4465b7776685ffe6e386ad515a0dac95135653a69ef00333e1268f2899ed5cfd"
+}
